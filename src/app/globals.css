@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  --font-display: "Tajawal", "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+
+  --color-brand-50: #eefaf6;
+  --color-brand-100: #d5f2e9;
+  --color-brand-200: #ade4d6;
+  --color-brand-300: #7bcfbd;
+  --color-brand-400: #45b3a0;
+  --color-brand-500: #1f9684;
+  --color-brand-600: #0e7a6b;
+  --color-brand-700: #0c6157;
+  --color-brand-800: #0d4d46;
+  --color-brand-900: #0b3f3a;
+  --color-brand-950: #062320;
+
+  --color-sand-50: #fdf8f0;
+  --color-sand-100: #faeedd;
+  --color-sand-200: #f5dcb9;
+  --color-sand-400: #f0b45c;
+  --color-sand-500: #e89a2c;
+  --color-sand-600: #d17f17;
+
+  --color-ink: #0e1f1c;
+  --color-muted: #5a6c68;
+  --color-line: #e0ebe8;
+  --color-surface: #f5faf8;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: #ade4d6;
+    color: #062320;
+  }
+}
+
+.dots-bg {
+  background-image: radial-gradient(rgba(13, 122, 107, 0.16) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.animate-floaty {
+  animation: floaty 6s ease-in-out infinite;
+}
+.animate-floaty-slow {
+  animation: floaty 8s ease-in-out infinite;
+  animation-delay: 1.2s;
+}
