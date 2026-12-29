@@ -9,6 +9,9 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.9-184f7a?style=flat-square&logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-0c6157?style=flat-square&logo=tailwindcss&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-node%3Asqlite-083f39?style=flat-square&logo=sqlite&logoColor=white)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-mawaid.onrender.com-0c6157?style=flat-square&logo=render&logoColor=white)](https://mawaid.onrender.com)
+
+🌐 **تجربة مباشرة:** <https://mawaid.onrender.com>
 
 ![الصفحة الرئيسية لمواعيد](docs/screenshots/01-landing.jpg)
 
@@ -59,7 +62,7 @@
 
 ## التشغيل المحلي
 
-**المتطلبات:** Node.js 22.5 أو أحدث (مُختبر على Node 26.15).
+**المتطلبات:** Node.js 22.13 أو أحدث (مُختبر على Node 24.24.0 و 26.15).
 
 ```bash
 npm install
@@ -90,6 +93,14 @@ npm run start
 | `SESSION_SECRET` | مفتاح توقيع كوكيز الجلسات | قيمة تطوير داخلية — **اضبطها في الإنتاج** |
 
 > القاعدة تُنشأ وتُملأ ببيانات تجريبية تلقائيًا عند أول تشغيل (6 تخصصات، 8 أطباء، وحجوزات موزعة على آخر أسبوعين). لإعادة التهيئة احذف ملفات `data/mawaid.db*` وأعد تشغيل التطبيق.
+
+## النشر على Render
+
+المشروع منشور على الخطة المجانية: **<https://mawaid.onrender.com>**
+
+- `render.yaml` جاهز للنشر كـ Blueprint، و`scripts/start.mjs` يقرأ متغير `PORT` الذي يحدده Render تلقائيًا (محليًا يظل المنفذ 3001).
+- **الخطة المجانية:** الخدمة تنام بعد فترة خمول (أول طلب بعدها قد يستغرق ~50 ثانية للاستيقاظ)، وملف SQLite مؤقت — تُعاد تهيئة البيانات التجريبية عند إعادة التشغيل أو إعادة النشر.
+- **بيانات دائمة:** استخدم خطة Render المدفوعة مع Persistent Disk (مثلاً Mount Path: `/var/data`) واضبط `MAWAID_DB=/var/data/mawaid.db`، مع `SESSION_SECRET` عشوائي طويل. اضبط `TZ=Africa/Cairo` لضبط تواريخ الإحصائيات على توقيت القاهرة.
 
 ## الصفحات
 

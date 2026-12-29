@@ -11,3 +11,5 @@ services:
         value: 24.24.0
       - key: SESSION_SECRET
         generateValue: true
+      - key: TZ
+        value: Africa/Cairo
